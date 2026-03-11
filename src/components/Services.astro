@@ -1,0 +1,91 @@
+---
+// Services menu data
+const services = [
+  {
+    category: "Kirpimai",
+    items: [
+      { name: "Klasikinis plaukų kirpimas", price: "40€", desc: "Konsultacija, plovimas, kirpimas, formavimas" },
+      { name: "Skins fade / Fade", price: "45€", desc: "Itin trumpas perėjimas, formavimas" },
+      { name: "Mašinėle (vienas ilgis)", price: "25€", desc: "Plaunami plaukai, kirpimas viena mašinėle" },
+      { name: "Vaikiškas kirpimas", price: "30€", desc: "Vaikams iki 12 metų" }
+    ]
+  },
+  {
+    category: "Barzda & Skutimas",
+    items: [
+      { name: "Barzdos formavimas (be skustuvo)", price: "25€", desc: "Mašinėle ir žirklėmis padaryta forma" },
+      { name: "Barzdos formavimas (su skustuvu)", price: "35€", desc: "Karštas rankšluostis, tiesus skustuvas, aliejai" },
+      { name: "Karšto rankšluosčio skutimas (Premium)", price: "45€", desc: "Tradicinis pilnas skutimas su karštais rankšluosčiais" }
+    ]
+  },
+  {
+    category: "Kompleksai (Pasiūlymai)",
+    items: [
+      { name: "Plaukų kirpimas + Barzdos formavimas", price: "60€", desc: "Klasikinis kirpimas ir barzdos tvarkymas" },
+      { name: "Senamiesčio džentelmenas (VIP)", price: "100€", desc: "Premium kirpimas, karšto rankšluosčio skutimas, veido masažas, gėrimas" }
+    ]
+  }
+];
+---
+
+<section id="paslaugos" class="py-24 bg-[var(--color-midnight)] relative">
+  <!-- Decorative background elements -->
+  <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/dark-matter.png')] opacity-10 pointer-events-none"></div>
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="text-center mb-16 reveal">
+      <span class="text-[var(--color-gold)] font-medium tracking-widest uppercase text-sm mb-3 block">Meniu</span>
+      <h2 class="font-serif text-4xl sm:text-5xl font-bold text-white mb-6">Mūsų Paslaugos</h2>
+      <div class="h-1 w-20 bg-[var(--color-gold)] mx-auto rounded-full opacity-50"></div>
+    </div>
+
+    <!-- Pricing list -->
+    <div class="space-y-16">
+      {services.map((section) => (
+        <div class="reveal">
+          <h3 class="text-2xl font-serif text-[var(--color-gold)] border-b border-gray-800 pb-4 mb-8">
+            {section.category}
+          </h3>
+          
+          <ul class="space-y-6">
+            {section.items.map((item) => (
+              <li class="group">
+                <div class="flex justify-between items-baseline gap-4 w-full">
+                  <div class="text-lg sm:text-xl text-white font-medium group-hover:text-[var(--color-gold)] transition-colors whitespace-nowrap">
+                    {item.name}
+                  </div>
+                  
+                  <!-- Dotted leader line -->
+                  <div class="flex-grow border-b-2 border-dotted border-gray-700/50 group-hover:border-[var(--color-gold)]/30 transition-colors hidden sm:block"></div>
+                  
+                  <div class="text-xl sm:text-2xl font-serif text-[var(--color-gold)] font-semibold whitespace-nowrap">
+                    {item.price}
+                  </div>
+                </div>
+                
+                {item.desc && (
+                  <p class="text-gray-400 text-sm mt-1 font-light italic">
+                    {item.desc}
+                  </p>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-20 text-center reveal">
+      <p class="text-gray-400 mb-8 italic">
+        * Visoms paslaugoms naudojame tik aukščiausios kokybės vyrišką kosmetiką (Morgan's, Reuzel, Proraso).
+      </p>
+      <a 
+        href="#kontaktai" 
+        class="inline-block border border-[var(--color-gold)] text-[var(--color-gold)] px-10 py-3 rounded-sm font-semibold text-sm uppercase tracking-wider hover:bg-[var(--color-gold)] hover:text-[var(--color-midnight)] transition-all duration-300"
+      >
+        Rezervuoti vizitą
+      </a>
+    </div>
+
+  </div>
+</section>

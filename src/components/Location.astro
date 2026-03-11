@@ -1,0 +1,119 @@
+---
+import { MapPin, Clock, Phone, Facebook, Calendar } from 'lucide-astro';
+
+const hours = [
+  { days: "Pirmadienis", time: "Uždaryta" },
+  { days: "Antradienis - Penktadienis", time: "10:00 - 20:00" },
+  { days: "Šeštadienis", time: "10:00 - 18:00" },
+  { days: "Sekmadienis", time: "Uždaryta" }
+];
+---
+
+<section id="kontaktai" class="py-24 bg-[var(--color-midnight)] text-white relative">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <div class="text-center mb-16 reveal">
+      <span class="text-[var(--color-gold)] font-medium tracking-widest uppercase text-sm mb-3 block">Vizitui</span>
+      <h2 class="font-serif text-4xl sm:text-5xl font-bold mb-6">Mus Rasite</h2>
+      <div class="h-1 w-20 bg-[var(--color-gold)] mx-auto rounded-full opacity-50"></div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      
+      <!-- Info Box -->
+      <div class="bg-gray-900/50 p-8 sm:p-12 rounded-sm border border-gray-800 reveal">
+        
+        <div class="mb-10">
+          <div class="flex items-start gap-4 mb-4">
+            <MapPin class="w-6 h-6 text-[var(--color-gold)] mt-1 flex-shrink-0" />
+            <div>
+              <h3 class="font-serif text-2xl font-semibold mb-2 text-white">Adresas</h3>
+              <p class="text-gray-300 font-light leading-relaxed">
+                Vokiečių g. 15<br />
+                Vilniaus Senamiestis, 01130<br />
+                Lietuva
+              </p>
+            </div>
+          </div>
+          
+          <div class="mt-6 ml-10 h-32 sm:h-40 rounded-sm overflow-hidden border border-gray-800/50">
+            <iframe 
+              src="https://maps.google.com/maps?width=100%25&height=100%25&hl=lt&q=Vokie%C4%8Di%C5%B3%20g.%2015,%20Vilnius,%20Lietuva&t=&z=15&ie=UTF8&iwloc=B&output=embed" 
+              width="100%" 
+              height="100%" 
+              style="border:0;" 
+              allowfullscreen="" 
+              loading="lazy"
+              title="Heritage Barbers žemėlapis"
+            ></iframe>
+          </div>
+        </div>
+
+        <div class="mb-10">
+          <div class="flex items-start gap-4">
+            <Clock class="w-6 h-6 text-[var(--color-gold)] mt-1 flex-shrink-0" />
+            <div class="w-full">
+              <h3 class="font-serif text-2xl font-semibold mb-4 text-white">Darbo Laikas</h3>
+              <ul class="space-y-3">
+                {hours.map((hour) => (
+                  <li class="flex justify-between items-center text-gray-300 font-light text-sm sm:text-base border-b border-gray-800/50 pb-2">
+                    <span>{hour.days}</span>
+                    <span class={`font-medium ${hour.time === 'Uždaryta' ? 'text-gray-500 italic' : 'text-white'}`}>
+                      {hour.time}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center gap-4">
+            <Phone class="w-6 h-6 text-[var(--color-gold)] flex-shrink-0" />
+            <div>
+              <h3 class="font-serif text-2xl font-semibold mb-1 text-white">Telefonas</h3>
+              <p class="text-gray-300 font-light">+370 600 00000</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-12 pt-8 border-t border-gray-800/50">
+          <div class="flex items-center gap-4 mb-6">
+            <Calendar class="w-6 h-6 text-[var(--color-gold)] flex-shrink-0" />
+            <h3 class="font-serif text-2xl font-semibold text-white">Registracija</h3>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a href="tel:+37060000000" class="flex-1 bg-[var(--color-gold)] text-[var(--color-midnight)] px-6 py-4 rounded-sm font-bold text-sm uppercase tracking-wider text-center hover:bg-white transition-colors duration-300 flex items-center justify-center gap-2">
+              <Phone class="w-5 h-5" />
+              Skambinti
+            </a>
+            <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="flex-1 border border-gray-600 text-white px-6 py-4 rounded-sm font-bold text-sm uppercase tracking-wider text-center hover:border-[var(--color-gold)] hover:text-[var(--color-gold)] transition-colors duration-300 flex items-center justify-center gap-3">
+               <Facebook class="w-5 h-5" />
+              Facebook Žinutė
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Image / Ambience -->
+      <div class="relative h-full min-h-[400px] reveal delay-200">
+        <div class="absolute inset-0 bg-[var(--color-gold)]/10 rounded-sm transform translate-x-4 translate-y-4 pointer-events-none"></div>
+        <img 
+          src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+          alt="Barbershop Exterior" 
+          class="w-full h-full object-cover rounded-sm relative z-10 shadow-2xl grayscale hover:grayscale-0 transition-all duration-700"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-[var(--color-midnight)]/80 to-transparent z-20"></div>
+        
+        <div class="absolute bottom-8 left-8 right-8 z-30 text-center">
+          <p class="font-serif italic text-2xl text-white drop-shadow-lg">
+            "Vieta, kur laikas sustoja."
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

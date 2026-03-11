@@ -1,0 +1,128 @@
+---
+import { Instagram, Facebook, Phone, MapPin } from 'lucide-astro';
+---
+
+<footer class="bg-black pt-20 pb-10 border-t border-gray-900">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
+      
+      <!-- Brand & About -->
+      <div class="space-y-6 reveal">
+        <a href="#" class="inline-block font-serif text-3xl font-bold tracking-wider text-white hover:text-[var(--color-gold)] transition-colors">
+          HERITAGE<span class="text-[var(--color-gold)]">.</span>
+        </a>
+        <p class="text-gray-400 font-light leading-relaxed max-w-sm">
+          Aukščiausios kokybės klasikinis vyrų kirpimas ir barzdos formavimas Vilniaus Senamiestyje. Vieta, kur tradicijos tampa menu.
+        </p>
+        <div class="flex gap-4">
+          <a href="#" class="text-gray-400 hover:text-[var(--color-gold)] transition-colors transform hover:-translate-y-1">
+            <span class="sr-only">Instagram</span>
+            <Instagram class="w-6 h-6" />
+          </a>
+          <a href="#" class="text-gray-400 hover:text-[var(--color-gold)] transition-colors transform hover:-translate-y-1">
+            <span class="sr-only">Facebook</span>
+            <Facebook class="w-6 h-6" />
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="reveal delay-100">
+        <h3 class="font-serif text-[var(--color-gold)] text-xl font-semibold mb-6">Meniu</h3>
+        <ul class="space-y-4">
+          <li>
+            <a href="#pagrindinis" class="text-gray-400 hover:text-white transition-colors uppercase text-sm tracking-wider font-medium">Pradžia</a>
+          </li>
+          <li>
+            <a href="#paslaugos" class="text-gray-400 hover:text-white transition-colors uppercase text-sm tracking-wider font-medium">Paslaugos</a>
+          </li>
+          <li>
+            <a href="#patirtis" class="text-gray-400 hover:text-white transition-colors uppercase text-sm tracking-wider font-medium">Mūsų Patirtis</a>
+          </li>
+          <li>
+            <a href="#kontaktai" class="text-gray-400 hover:text-white transition-colors uppercase text-sm tracking-wider font-medium">Kontaktai</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="space-y-6 reveal delay-200">
+        <h3 class="font-serif text-[var(--color-gold)] text-xl font-semibold mb-6">Susisiekti</h3>
+        
+        <div class="flex items-start gap-4">
+          <MapPin class="w-5 h-5 text-gray-500 mt-1 flex-shrink-0" />
+          <address class="text-gray-400 not-italic font-light">
+            Vokiečių g. 15<br />
+            Vilniaus Senamiestis, 01130
+          </address>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <Phone class="w-5 h-5 text-gray-500 flex-shrink-0" />
+          <!-- Copy Phone Tool -->
+          <div class="relative inline-block">
+            <button 
+              id="copy-phone-btn"
+              class="text-gray-400 hover:text-white font-light group flex items-center gap-2 transition-colors focus:outline-none"
+              aria-label="Kopijuoti telefono numerį"
+            >
+              <span id="phone-number" class="border-b border-transparent group-hover:border-gray-400 pb-0.5 transition-colors">+370 600 00000</span>
+            </button>
+            <div 
+              id="copy-tooltip" 
+              class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-3 py-1 bg-[var(--color-gold)] text-[var(--color-midnight)] text-xs font-semibold rounded opacity-0 transition-opacity duration-300 pointer-events-none whitespace-nowrap"
+            >
+              Nukopijuota!
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-4">
+          <a 
+            href="#kontaktai" 
+            class="inline-block bg-white text-[var(--color-midnight)] px-6 py-2 rounded-sm font-semibold text-sm uppercase tracking-wider hover:bg-[var(--color-gold)] transition-colors duration-300"
+          >
+            Registracija
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="border-t border-gray-900 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 reveal">
+      <p class="text-gray-500 text-sm font-light text-center md:text-left">
+        &copy; {new Date().getFullYear()} Heritage Barbers. Visos teisės saugomos.
+      </p>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+  // Copy to clipboard functionality
+  const copyBtn = document.getElementById('copy-phone-btn');
+  const phoneNumber = document.getElementById('phone-number');
+  const tooltip = document.getElementById('copy-tooltip');
+
+  copyBtn?.addEventListener('click', async () => {
+    if (!phoneNumber || !tooltip) return;
+    
+    try {
+      await navigator.clipboard.writeText(phoneNumber.innerText);
+      
+      // Show tooltip
+      tooltip.classList.remove('opacity-0');
+      tooltip.classList.add('opacity-100');
+      
+      // Hide after 2 seconds
+      setTimeout(() => {
+        tooltip.classList.remove('opacity-100');
+        tooltip.classList.add('opacity-0');
+      }, 2000);
+      
+    } catch (err) {
+      console.error('Failed to copy text: ', err);
+    }
+  });
+</script>

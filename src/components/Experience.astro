@@ -1,0 +1,56 @@
+---
+import { Scissors, Blend, Coffee } from 'lucide-astro';
+
+const features = [
+  {
+    icon: Scissors,
+    title: "Aukščiausia kokybė",
+    description: "Kiekviena detalė svarbi. Naudojame tik geriausius įrankius ir kosmetiką, kad užtikrintume nepriekaištingą rezultatą."
+  },
+  {
+    icon: Blend,
+    title: "Tradiciniai metodai",
+    description: "Atsiduodame senovės barzdaskučių amatui. Mūsų karšto rankšluosčio skutimas – tai tikra atpalaiduojanti patirtis."
+  },
+  {
+    icon: Coffee,
+    title: "Premium gėrimai",
+    description: "Mėgaukitės kava, arbata arba taure viskio, kol laukiate. Mes rūpinamės ne tik jūsų išvaizda, bet ir poilsiu."
+  }
+]
+---
+
+<section id="patirtis" class="py-24 bg-[var(--color-forest)] text-white relative">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-20 reveal">
+      <span class="text-[var(--color-gold)] font-medium tracking-widest uppercase text-sm mb-3 block">Kodėl Mes</span>
+      <h2 class="font-serif text-4xl sm:text-5xl font-bold mb-6">Heritage Patirtis</h2>
+      <div class="h-1 w-20 bg-[var(--color-gold)] mx-auto rounded-full opacity-50"></div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-20">
+      {features.map((feature, index) => {
+        const Icon = feature.icon;
+        return (
+          <div class="text-center group reveal" style={`transition-delay: ${index * 150}ms;`}>
+            <!-- Icon Container -->
+            <div class="relative w-24 h-24 mx-auto mb-8">
+              <div class="absolute inset-0 bg-[var(--color-gold)] rounded-full opacity-0 group-hover:opacity-10 transition-opacity duration-500 scale-150"></div>
+              <div class="absolute inset-0 border-2 border-[var(--color-gold)] rounded-full flex items-center justify-center bg-[var(--color-midnight)] group-hover:bg-[var(--color-gold)] transition-colors duration-500 z-10">
+                <Icon class="w-10 h-10 text-[var(--color-gold)] group-hover:text-[var(--color-midnight)] transition-colors duration-500" />
+              </div>
+            </div>
+
+            <h3 class="font-serif text-2xl font-semibold mb-4 text-white group-hover:text-[var(--color-gold)] transition-colors duration-300">
+              {feature.title}
+            </h3>
+            
+            <p class="text-gray-300 font-light leading-relaxed">
+              {feature.description}
+            </p>
+          </div>
+        )
+      })}
+    </div>
+  </div>
+</section>

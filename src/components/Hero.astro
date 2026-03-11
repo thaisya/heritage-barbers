@@ -1,0 +1,55 @@
+---
+
+---
+
+<section class="relative h-screen flex items-center justify-center overflow-hidden">
+  <!-- Background Image with Overlay -->
+  <div class="absolute inset-0 z-0">
+    <img 
+      src="https://images.pexels.com/photos/2040189/pexels-photo-2040189.jpeg?auto=compress&cs=tinysrgb&w=2000" 
+      alt="Classic Barbershop Interior" 
+      class="w-full h-full object-cover object-center"
+    />
+    <div class="absolute inset-0 bg-gradient-to-b from-[var(--color-midnight)]/80 via-[var(--color-midnight)]/60 to-[var(--color-midnight)]"></div>
+  </div>
+
+  <!-- Content -->
+  <div class="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto mt-16 animate-[fade-in-up_1s_ease-out_forwards]">
+    <span class="block text-[var(--color-gold)] font-medium tracking-[0.2em] uppercase mb-4 text-sm sm:text-base">
+      Vilniaus Senamiestis
+    </span>
+    
+    <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-white mb-6 leading-tight drop-shadow-lg">
+      Klasikinis kirpimas <br/>
+      <span class="text-gray-300 italic font-normal">moderniam vyrui</span>
+    </h1>
+    
+    <p class="mt-4 text-lg sm:text-xl text-gray-300 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
+      Meistrystė, tradicijos ir nepriekaištingas stilius pačioje Vilniaus širdyje. Patirkite tikrą vyrišką ritualą.
+    </p>
+    
+    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+      <a 
+        href="#kontaktai" 
+        class="bg-[var(--color-gold)] text-[var(--color-midnight)] px-8 py-4 rounded-sm font-bold text-sm sm:text-base uppercase tracking-wider hover:bg-white transition-all duration-300 transform hover:-translate-y-1 shadow-lg hover:shadow-[var(--color-gold)]/20 w-full sm:w-auto"
+      >
+        Registracija
+      </a>
+      <a 
+        href="#paslaugos" 
+        class="border border-white/30 text-white px-8 py-4 rounded-sm font-semibold text-sm sm:text-base uppercase tracking-wider hover:bg-white/10 hover:border-white transition-all duration-300 w-full sm:w-auto backdrop-blur-sm"
+      >
+        Mūsų Paslaugos
+      </a>
+    </div>
+  </div>
+
+  <!-- Scroll Indicator -->
+  <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-10 animate-bounce">
+    <a href="#paslaugos" class="text-gray-400 hover:text-[var(--color-gold)] transition-colors" aria-label="Slinkti žemyn">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+      </svg>
+    </a>
+  </div>
+</section>

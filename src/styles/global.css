@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+    /* Using standard tailwind theme override is nice, but since the rest of the app heavily hardcodes var(--color-X) in arbitrary values we just add variables to :root */
+}
+
+@layer base {
+    :root {
+        --color-midnight: #0B1120;
+        /* Deep navy/midnight */
+        --color-gold: #C5A869;
+        /* Soft champagne gold */
+        --color-charcoal: #1F2937;
+        /* Dark gray */
+        --color-forest: #0d1a15;
+        /* Extremely dark forest/greenish tint for contrast */
+    }
+
+    body {
+        @apply bg-[var(--color-midnight)] text-white;
+    }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
